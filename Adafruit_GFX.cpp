@@ -395,6 +395,19 @@ void Adafruit_GFX::drawPentagram(int16_t x0, int16_t y0,
 	drawLine(xd, yd, xe, ye, color);
 }
 
+// Draw a Hexagon
+void Adafruit_GFX::drawHexagon(int16_t x0, int16_t y0, int16_t r, uint16_t color) {
+    int16_t prevX = x0 + r;
+    int16_t prevY = y0;
+    for (int i = 1; i <= 6; i++) {
+        int16_t currX = x0 + r * cos(i * 60 * PI / 180);
+        int16_t currY = y0 + r * sin(i * 60 * PI / 180);
+        drawLine(prevX, prevY, currX, currY, color);
+        prevX = currX;
+        prevY = currY;
+    }
+}
+
 // Draw a ellipse outline
 void Adafruit_GFX::drawEllipse(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t a, uint16_t color) {
     int16_t max_x = ((x1 > x2 ? x1 : x2) + a > 128 ? (x1 > x2 ? x1 : x2) + a : 128);
